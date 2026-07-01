@@ -1,0 +1,12 @@
+__pycache__
+.venv
+.stac_cache/
+source-store/
+polygon-store/
+tar-store/
+current_file_list.txt
+new_file_list*.txt
+*.geojson
+*.png
+*.tar
+*.local.md

@@ -1,0 +1,3 @@
+[submodule "mapterhorn"]
+	path = mapterhorn
+	url = https://github.com/mapterhorn/mapterhorn.git

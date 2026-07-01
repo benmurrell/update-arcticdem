@@ -1,0 +1,23 @@
+update-arcticdem
+Copyright 2026 Ben Murrell
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project is part of the Mapterhorn ecosystem and contains portions derived
+from the following works:
+
+- swissalti3d-update — https://github.com/wipfli/swissalti3d-update
+  Copyright Oliver Wipfli, licensed under the Apache License, Version 2.0.
+  This repository's structure and its incremental-update workflow (merge.py) are
+  modeled on / adapted from that project.
+
+- The "us1" (USGS 3DEP) source tooling by Christopher Varjas, contributed to the
+  Mapterhorn source catalog. create_file_list.py and coverage_map.py are derived
+  from that work.
+
+The Mapterhorn pipeline scripts used by this project (source_to_cog.py,
+source_bounds.py, source_polygonize.py, source_create_tarball.py, utils.py, and
+the pyproject.toml / uv.lock packaging files) are part of Mapterhorn
+(https://github.com/mapterhorn/mapterhorn), Copyright (c) 2025 mapterhorn, licensed
+under the BSD 3-Clause License. They are referenced via the git submodule and
+remain under their original license.
