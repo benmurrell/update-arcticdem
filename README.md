@@ -64,8 +64,10 @@ uv run --no-project --with requests python create_file_list.py
 ```
 
 Lists the bucket directly (the bucket is the source of truth), keeps only
-`*_dem.tif`, and **routes each tile to its band by mosaic grid row** (fixed
-thresholds in `pgc_config.BAND_START_ROWS`). Writes
+`*_dem.tif`, **excludes tiles whose footprint is entirely outside Web Mercator**
+(~85 deg N/S, from the STAC footprints - they can't appear on a web map), and
+**routes each tile to its band by mosaic grid row** (fixed thresholds in
+`pgc_config.BAND_START_ROWS`). Writes
 `mapterhorn/source-catalog/<band>/file_list.txt` for every band, **preserving
 existing line order and appending only genuinely-new tiles** (dropping removed
 ones) so re-runs yield minimal diffs. Each band's delta is written to

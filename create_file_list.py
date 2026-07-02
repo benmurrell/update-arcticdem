@@ -8,10 +8,14 @@ from pathlib import Path
 import requests
 
 import pgc_config as cfg
+import stac_cache
 
 NS = {'s3': 'http://s3.amazonaws.com/doc/2006-03-01/'}
 THIS_DIR = Path(__file__).parent
 CATALOG = THIS_DIR / 'mapterhorn' / 'source-catalog'
+
+# Web Mercator (EPSG:3857) coverage limit; nothing maps poleward of this.
+WEBMERC_LAT = 85.0511287798066  # atan(sinh(pi))
 
 
 def list_s3_objects(prefix):
@@ -88,17 +92,43 @@ def write_band(band, new_urls):
     return merged, added, removed
 
 
+def within_web_mercator(url, geometries):
+    """Whether the tile's footprint has any coverage inside Web Mercator.
+
+    False only if the STAC footprint lies entirely poleward of ``WEBMERC_LAT`` -
+    wholly north (ArcticDEM near the pole) or wholly south (REMA near the pole);
+    those tiles can't appear on a web map. Tiles with no STAC geometry are kept.
+    """
+    geom = geometries.get(stac_cache.item_id_from_url(url))
+    if geom is None:
+        return True
+    lats = []
+    stack = [geom['coordinates']]
+    while stack:
+        c = stack.pop()
+        if c and isinstance(c[0], (int, float)):
+            lats.append(c[1])
+        else:
+            stack.extend(c)
+    return min(lats) <= WEBMERC_LAT and max(lats) >= -WEBMERC_LAT
+
+
 def main():
     print(f'Listing s3://pgc-opendata-dems/{cfg.S3_PREFIX} ...')
+    geometries = stac_cache.load_geometries()
     by_band = defaultdict(list)
     by_band_bytes = defaultdict(int)
     scanned = 0
     total_tiles = 0
     total_bytes = 0
+    outside = 0
     for key, size in list_s3_objects(cfg.S3_PREFIX):
         scanned += 1
         if key.endswith(cfg.DEM_SUFFIX):
             url = f'{cfg.S3_BASE}{key}'
+            if not within_web_mercator(url, geometries):
+                outside += 1
+                continue
             band = cfg.band_for_url(url)
             by_band[band].append(url)
             by_band_bytes[band] += size
@@ -108,7 +138,7 @@ def main():
             print(f'  scanned {scanned:,} keys, {total_tiles:,} DEM tiles so far')
     TiB = 1024 ** 4
     print(f'Found {total_tiles:,} {cfg.DEM_SUFFIX} tiles, {total_bytes / TiB:.2f} TiB raw '
-          f'({scanned:,} keys scanned)\n')
+          f'({scanned:,} keys scanned; {outside} excluded outside Web Mercator)\n')
 
     grand_added = grand_removed = 0
     for band in cfg.band_names():  # stable order; empty bands still rewritten
