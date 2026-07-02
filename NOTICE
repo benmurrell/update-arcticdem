@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 This project is part of the Mapterhorn ecosystem and contains portions derived
 from the following works:
 
-- swissalti3d-update — https://github.com/wipfli/swissalti3d-update
+- swissalti3d-update - https://github.com/wipfli/swissalti3d-update
   Copyright Oliver Wipfli, licensed under the Apache License, Version 2.0.
   This repository's structure and its incremental-update workflow (merge.py) are
   modeled on / adapted from that project.

@@ -15,10 +15,10 @@ S3_BASE = 'https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/'
 S3_PREFIX = 'arcticdem/mosaics/v4.1/2m/'
 DEM_SUFFIX = '_dem.tif'  # keep only the DEM rasters
 
-# Native CRS — NSIDC Sea Ice Polar Stereographic North. Used by the coverage map only.
+# Native CRS - NSIDC Sea Ice Polar Stereographic North. Used by the coverage map only.
 EPSG = 3413
 
-# PGC STAC API — authoritative tile footprints for the coverage map.
+# PGC STAC API - authoritative tile footprints for the coverage map.
 STAC_BASE = 'https://stac.pgc.umn.edu/api/v1/'
 STAC_COLLECTION = 'arcticdem-mosaics-v4.1-2m'
 

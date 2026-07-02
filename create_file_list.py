@@ -47,7 +47,7 @@ def merge_preserving_order(existing_urls, new_urls):
     """Keep existing lines in place (dropping removed), then append new tiles.
 
     Ported from the us1 catalog (grid_utils.merge_preserving_order): avoids
-    ``sorted(set(...))`` churn so a periodic re-run yields a minimal diff —
+    ``sorted(set(...))`` churn so a periodic re-run yields a minimal diff -
     surviving tiles stay put, removed tiles disappear, new tiles append.
     """
     new_set = set(new_urls)
